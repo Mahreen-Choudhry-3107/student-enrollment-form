@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Enrollment Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Student Enrollment Form</h1>
+
+    <form id="enrollment-form">
+      <label for="name">Enter Name:</label>
+      <input type="text" id="name" required>
+      <span class="error" id="name-error"></span>
+
+      <label for="email">Enter Email:</label>
+      <input type="email" id="email" required>
+      <span class="error" id="email-error"></span>
+
+      <label for="website">Enter Website URL:</label>
+      <input type="url" id="website">
+      <span class="error" id="website-error"></span>
+
+      <label for="image">Upload Image:</label>
+      <input type="file" id="image" accept="image/*">
+      <span class="error" id="image-error"></span>
+
+      <label>Select Gender:</label>
+      <label for="male">
+        <input type="radio" id="male" name="gender" value="Male" checked> Male
+      </label>
+      <label for="female">
+        <input type="radio" id="female" name="gender" value="Female"> Female
+      </label>
+
+      <label>Select Skills:</label>
+      <div id="skills-container">
+        <label><input type="checkbox" name="skills" value="Java"> Java</label>
+        <label><input type="checkbox" name="skills" value="HTML"> HTML</label>
+        <label><input type="checkbox" name="skills" value="CSS"> CSS</label>
+        <label><input type="checkbox" name="skills" value="React.js"> React.js</label>
+        <label><input type="checkbox" name="skills" value="TailwindCSS"> Tailwind CSS</label>
+      </div>
+      <div id="skills-tags"></div>
+
+      <div class="button-group">
+        <button type="submit" id="enroll-button">Enroll</button>
+        <button type="button" id="clear-button">Clear</button>
+      </div>
+    </form>
+
+    <div id="enrollment-info" class="hidden">
+      <h2>Enrollment Information</h2>
+      <input type="text" id="search" placeholder="Search by name or skill">
+      <table>
+        <thead>
+        <tr>
+          <th data-column="name">Name</th>
+          <th data-column="email">Email</th>
+          <th data-column="website">Website</th>
+          <th>Image</th>
+          <th data-column="gender">Gender</th>
+          <th data-column="skills">Skills</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div id="preview-card" class="hidden">
+      <h3>Preview</h3>
+      <p id="preview-name"></p>
+      <p id="preview-email"></p>
+      <p id="preview-website"></p>
+      <p id="preview-gender"></p>
+      <p id="preview-skills"></p>
+      <img id="preview-image" src="" alt="">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
